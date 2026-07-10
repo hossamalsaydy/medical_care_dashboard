@@ -164,6 +164,21 @@
             transition: var(--transition);
         }
         
+        @media (max-width: 991px) {
+            .sidebar-wrapper {
+                right: -260px;
+            }
+            .sidebar-wrapper.active {
+                right: 0;
+            }
+            .main-wrapper {
+                margin-right: 0;
+            }
+            .main-wrapper.active {
+                margin-right: 0;
+            }
+        }
+        
         /* Header - تصميم رأس الصفحة الجديد */
         .main-header {
             background: var(--white);
@@ -193,7 +208,13 @@
             padding: 8px;
             border-radius: var(--radius-sm);
             transition: var(--transition);
-            display: none;
+            display: block; /* Always visible on small screens */
+        }
+        
+        @media (min-width: 992px) {
+            .toggle-sidebar {
+                display: none;
+            }
         }
         
         .toggle-sidebar:hover {
@@ -842,12 +863,18 @@
         </div>
         
         <div class="nav-container">
-            <div class="nav-item">
-                <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-                    <span class="nav-icon"><i class="fas fa-tachometer-alt"></i></span>
-                    <span>لوحة التحكم</span>
-                </a>
-            </div>
+                    <div class="nav-item">
+                        <a href="{{ route('shop.index') }}" class="nav-link text-warning" target="_blank">
+                            <span class="nav-icon"><i class="fas fa-external-link-alt"></i></span>
+                            <span class="nav-text">عرض المتجر</span>
+                        </a>
+                    </div>
+                    <div class="nav-item">
+                        <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                            <span class="nav-icon"><i class="fas fa-chart-line"></i></span>
+                            <span class="nav-text">لوحة التحكم</span>
+                        </a>
+                    </div>
             
             <div class="nav-item">
                 <a href="{{ route('admin.products.index') }}" class="nav-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
@@ -1062,3 +1089,17 @@
     @stack('scripts')
 </body>
 </html>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggleBtn = document.querySelector('.toggle-sidebar');
+        const sidebar = document.querySelector('.sidebar-wrapper');
+        const main = document.querySelector('.main-wrapper');
+        
+        if(toggleBtn) {
+            toggleBtn.addEventListener('click', function() {
+                sidebar.classList.toggle('active');
+            });
+        }
+    });
+</script>

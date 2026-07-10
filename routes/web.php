@@ -16,9 +16,17 @@ use App\Http\Controllers\Admin\AddressController;
 |--------------------------------------------------------------------------
 */
 
-// الصفحة الرئيسية
-Route::get('/', function () {
-    return view('welcome');
+// واجهة المتجر (العملاء)
+Route::group(['name' => 'shop.'], function () {
+    Route::get('/', [App\Http\Controllers\Shop\ShopController::class, 'index'])->name('shop.index');
+    Route::get('/products', [App\Http\Controllers\Shop\ShopController::class, 'products'])->name('shop.products');
+    Route::get('/product/{slug}', [App\Http\Controllers\Shop\ShopController::class, 'productShow'])->name('shop.product.show');
+    
+    // السلة
+    Route::get('/cart', [App\Http\Controllers\Shop\CartController::class, 'index'])->name('shop.cart.index');
+    Route::post('/cart/add/{id}', [App\Http\Controllers\Shop\CartController::class, 'add'])->name('shop.cart.add');
+    Route::patch('/cart/update', [App\Http\Controllers\Shop\CartController::class, 'update'])->name('shop.cart.update');
+    Route::delete('/cart/remove', [App\Http\Controllers\Shop\CartController::class, 'remove'])->name('shop.cart.remove');
 });
 
 // تسجيل الدخول
