@@ -12,9 +12,9 @@ class AdminUserSeeder extends Seeder
     {
         User::create([
             'name' => 'مدير النظام',
-            'email' => 'admin@gmail.com',
-            'password' => Hash::make('admin123'),
-            'phone' => '0500000000',
+            'email' => 'hossam@gmail.com',
+            'password' => Hash::make('778470907'),
+            'phone' => '778470907',
             'type' => 'admin',
             'status' => 'active',
             'email_verified_at' => now(),
@@ -23,8 +23,8 @@ class AdminUserSeeder extends Seeder
         // يمكنك إضافة المزيد من المستخدمين إذا أردت
         User::create([
             'name' => 'موظف',
-            'email' => 'employee@gmail.com',
-            'password' => Hash::make('pass123'),
+            'email' => 'emp@gmail.com',
+            'password' => Hash::make('emp123'),
             'phone' => '0511111111',
             'type' => 'employee',
             'status' => 'active',
@@ -33,8 +33,8 @@ class AdminUserSeeder extends Seeder
         
         User::create([
             'name' => 'عميل',
-            'email' => 'customer@gmail.com',
-            'password' => Hash::make('password123'),
+            'email' => 'user@gmail.com',
+            'password' => Hash::make('user123'),
             'phone' => '0522222222',
             'type' => 'customer',
             'status' => 'active',
